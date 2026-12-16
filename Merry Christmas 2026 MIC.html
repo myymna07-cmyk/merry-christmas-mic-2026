@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas - Thiệp Giáng Sinh Động & Nhạc Nền</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: radial-gradient(ellipse at top, #162447 0%, #0b1021 60%, #05070e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+        }
+
+        /* ================= NÚT ĐIỀU KHIỂN NHẠC NỀN ================= */
+        .music-control {
+            position: absolute;
+            top: 28px;
+            right: 25px;
+            z-index: 50;
+            background: rgba(192, 57, 43, 0.92);
+            border: 2px solid #f1c40f;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            background: #e74c3c;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(241, 196, 15, 0.7);
+        }
+
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            height: 14px;
+            gap: 2px;
+        }
+
+        .music-bars span {
+            width: 3px;
+            height: 4px;
+            background: #f1c40f;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .music-control.playing .music-bars span:nth-child(1) { animation: soundWave 0.6s infinite alternate; }
+        .music-control.playing .music-bars span:nth-child(2) { animation: soundWave 0.6s 0.2s infinite alternate; }
+        .music-control.playing .music-bars span:nth-child(3) { animation: soundWave 0.6s 0.4s infinite alternate; }
+        .music-control.playing .music-bars span:nth-child(4) { animation: soundWave 0.6s 0.1s infinite alternate; }
+
+        @keyframes soundWave {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
+        /* ================= DÂY ĐÈN TRANG TRÍ TRÊN CÙNG ================= */
+        .light-wire {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: #1a1a1a;
+            z-index: 15;
+        }
+        .light-rope {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 15;
+            pointer-events: none;
+        }
+        .bulb {
+            width: 12px;
+            height: 20px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            animation: flash 1.4s infinite alternate;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 3px;
+            width: 6px;
+            height: 6px;
+            background: #2c3e50;
+            border-radius: 1px;
+        }
+        .bulb:nth-child(4n+1) { background: #ff4757; box-shadow: 0 4px 18px #ff4757; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #2ed573; box-shadow: 0 4px 18px #2ed573; animation-delay: 0.35s; }
+        .bulb:nth-child(4n+3) { background: #ffa502; box-shadow: 0 4px 18px #ffa502; animation-delay: 0.7s; }
+        .bulb:nth-child(4n+4) { background: #1e90ff; box-shadow: 0 4px 18px #1e90ff; animation-delay: 1.05s; }
+
+        @keyframes flash {
+            0% { opacity: 0.3; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* ================= BẦU TRỜI SAO, MẶT TRĂNG & NÚI TUYẾT ================= */
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 1;
+            animation: twinkle infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.15; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .moon {
+            position: absolute;
+            top: 10%;
+            right: 12%;
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle at 30% 30%, #fffbe0, #f6e58d);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(246, 229, 141, 0.7), 0 0 90px rgba(246, 229, 141, 0.3);
+            z-index: 1;
+        }
+
+        .mountains {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .snow-ground {
+            position: absolute;
+            bottom: -45px;
+            left: -5%;
+            width: 110%;
+            height: 145px;
+            background: linear-gradient(to bottom, #ffffff 0%, #e1eef8 65%, #c5dcf0 100%);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 -10px 35px rgba(255, 255, 255, 0.25);
+            z-index: 4;
+        }
+
+        /* ================= ĐOÀN TUẦN LỘC KÉO XE ÔNG GIÀ NOEL (ĐÃ SỬA LỖI TỌA ĐỘ) ================= */
+        .santa-sky-container {
+            position: absolute;
+            top: 10%;
+            left: -560px;
+            width: 540px;
+            height: 140px;
+            z-index: 3;
+            pointer-events: none;
+            animation: flyLeftToRight 18s linear infinite;
+        }
+
+        @keyframes flyLeftToRight {
+            0% {
+                transform: translateX(0) translateY(20px) rotate(-5deg) scale(0.85);
+            }
+            25% {
+                transform: translateX(35vw) translateY(-25px) rotate(-1deg) scale(0.95);
+            }
+            50% {
+                transform: translateX(70vw) translateY(-5px) rotate(3deg) scale(1);
+            }
+            75% {
+                transform: translateX(105vw) translateY(-30px) rotate(-3deg) scale(0.95);
+            }
+            100% {
+                transform: translateX(calc(100vw + 620px)) translateY(-10px) rotate(0deg) scale(0.85);
+            }
+        }
+
+        /* Animation chạy cho lớp con bên trong để không ghi đè vị trí X, Y của lớp cha */
+        .deer-anim-1 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: deerBounce 0.5s ease-in-out 0s infinite alternate;
+        }
+        .deer-anim-2 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: deerBounce 0.5s ease-in-out 0.16s infinite alternate;
+        }
+        .deer-anim-3 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: deerBounce 0.5s ease-in-out 0.32s infinite alternate;
+        }
+        .sleigh-anim {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sleighBounce 0.5s ease-in-out 0.48s infinite alternate;
+        }
+
+        @keyframes deerBounce {
+            0%   { transform: translateY(3px) rotate(-4deg); }
+            100% { transform: translateY(-7px) rotate(5deg); }
+        }
+        @keyframes sleighBounce {
+            0%   { transform: translateY(2px) rotate(-1.5deg); }
+            100% { transform: translateY(-4px) rotate(2deg); }
+        }
+
+        .rudolph-nose {
+            animation: noseGlow 0.5s infinite alternate;
+        }
+        @keyframes noseGlow {
+            from { filter: drop-shadow(0 0 2px #ff0000); opacity: 0.85; }
+            to   { filter: drop-shadow(0 0 12px #ff1e1e); opacity: 1; }
+        }
+
+        /* ================= NGÔI NHÀ GỖ BẮC ÂU ================= */
+        .cabin-container {
+            position: absolute;
+            bottom: 62px;
+            left: 3%;
+            width: 210px;
+            height: 185px;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .smoke-puff {
+            animation: smokeRise 4s ease-out infinite;
+            opacity: 0;
+        }
+        .smoke-puff:nth-child(2) { animation-delay: 1.3s; }
+        .smoke-puff:nth-child(3) { animation-delay: 2.6s; }
+
+        @keyframes smokeRise {
+            0% { transform: translateY(0) translateX(0) scale(0.5); opacity: 0.85; }
+            100% { transform: translateY(-55px) translateX(22px) scale(1.8); opacity: 0; }
+        }
+        .window-light {
+            animation: warmWindow 2.5s infinite alternate;
+        }
+        @keyframes warmWindow {
+            from { fill: #f9ca24; filter: drop-shadow(0 0 5px #f9ca24); }
+            to { fill: #ffeaa7; filter: drop-shadow(0 0 15px #f0932b); }
+        }
+
+        /* ================= CÂY THÔNG NOEL & QUÀ ================= */
+        .tree-container {
+            position: absolute;
+            bottom: 58px;
+            left: 17%;
+            width: 190px;
+            height: 230px;
+            z-index: 6;
+            pointer-events: none;
+        }
+        .ornament-blink-1 { animation: ornamentGlow 1.2s infinite alternate; }
+        .ornament-blink-2 { animation: ornamentGlow 1.2s 0.6s infinite alternate; }
+        .tree-star { animation: starPulse 1.5s infinite alternate; transform-origin: 95px 25px; }
+
+        @keyframes ornamentGlow {
+            from { opacity: 0.5; }
+            to { opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+        }
+        @keyframes starPulse {
+            from { transform: scale(0.9); filter: drop-shadow(0 0 6px #f1c40f); }
+            to { transform: scale(1.12); filter: drop-shadow(0 0 18px #f39c12); }
+        }
+
+        /* ================= NGƯỜI BÁNH GỪNG & NGƯỜI TUYẾT ================= */
+        .right-scene {
+            position: absolute;
+            bottom: 58px;
+            right: 3%;
+            width: 280px;
+            height: 200px;
+            z-index: 6;
+            pointer-events: none;
+        }
+        .gingerbread-group {
+            transform-origin: 70px 175px;
+            animation: gingerHop 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes gingerHop {
+            0% { transform: translateY(0) rotate(-7deg); }
+            50% { transform: translateY(-12px) rotate(0deg); }
+            100% { transform: translateY(0) rotate(7deg); }
+        }
+        .snowman-group {
+            transform-origin: 195px 180px;
+            animation: snowmanRock 2.6s ease-in-out infinite alternate;
+        }
+        @keyframes snowmanRock {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(4deg); }
+        }
+
+        /* ================= TUYẾT RƠI ================= */
+        .snowflake {
+            position: absolute;
+            top: -15px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 12;
+            box-shadow: 0 0 6px rgba(255,255,255,0.8);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-15px) translateX(0); }
+            50% { transform: translateY(50vh) translateX(15px); }
+            100% { transform: translateY(105vh) translateX(-10px); }
+        }
+
+        /* ================= PHONG BÌ & LÁ THƯ ĐỘNG ================= */
+        .wrapper {
+            position: relative;
+            z-index: 20;
+            margin-top: 70px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope {
+            position: relative;
+            width: 340px;
+            height: 220px;
+            background: #b33939;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-top: 120px solid #e55039;
+            transform-origin: top;
+            transition: transform 0.6s ease 0.4s, z-index 0.2s ease 0.4s;
+            z-index: 5;
+        }
+
+        .pocket {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 170px solid #c0392b;
+            border-right: 170px solid #c0392b;
+            border-bottom: 115px solid #96281b;
+            border-top: 105px solid transparent;
+            border-radius: 0 0 12px 12px;
+            z-index: 4;
+        }
+
+        .seal {
+            position: absolute;
+            top: 94px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 35% 35%, #f6e58d, #d4ac0d);
+            border: 2px solid #b7950b;
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+            transition: opacity 0.3s ease 0.3s, transform 0.3s ease 0.3s;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 310px;
+            height: 200px;
+            background: #fffdf7;
+            border-radius: 8px;
+            padding: 18px 18px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            z-index: 2;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.8s ease;
+            overflow: hidden;
+            border: 2px dashed #218c74;
+        }
+
+        .letter h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            color: #c0392b;
+            font-size: 33px;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .letter p {
+            font-family: 'Dancing Script', cursive;
+            color: #2c3e50;
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .letter-footer-decor {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -52px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            background: rgba(15, 28, 54, 0.88);
+            color: #ffffff;
+            border: 1.5px solid #f1c40f;
+            padding: 7px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(0.98); }
+            50% { transform: translateX(-50%) scale(1.03); }
+        }
+
+        .wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.6s ease, z-index 0.2s ease;
+        }
+
+        .wrapper.open .seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .wrapper.open .letter {
+            transform: translateY(-135px);
+            height: 260px;
+            z-index: 6;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s, 
+                        height 0.8s ease 0.5s, 
+                        z-index 0.1s ease 0.5s;
+        }
+
+        @media (max-width: 900px) {
+            .cabin-container { transform: scale(0.75); left: -10px; }
+            .tree-container { transform: scale(0.75); left: 12%; }
+            .right-scene { transform: scale(0.75); right: -15px; }
+        }
+        @media (max-width: 600px) {
+            .cabin-container { display: none; }
+            .tree-container { left: -20px; transform: scale(0.65); }
+            .right-scene { right: -35px; transform: scale(0.65); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="nhac.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <div class="music-bars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <span id="musicText">Bật nhạc Giáng Sinh</span>
+    </button>
+
+    <div class="light-wire"></div>
+    <div class="light-rope" id="lightRope"></div>
+
+    <div class="moon"></div>
+
+    <!-- Dãy núi tuyết nền xa -->
+    <svg class="mountains" viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <polygon points="0,220 180,60 360,220" fill="#132238"/>
+        <polygon points="180,60 135,100 165,95 180,115 200,95 225,105" fill="#dce8f2"/>
+        <polygon points="280,220 520,30 760,220" fill="#192d4a"/>
+        <polygon points="520,30 465,75 495,70 520,95 545,72 575,80" fill="#e8f1f8"/>
+        <polygon points="680,220 940,55 1180,220" fill="#132238"/>
+        <polygon points="940,55 890,95 920,88 940,108 965,90 990,98" fill="#dce8f2"/>
+        <polygon points="1050,220 1280,40 1440,180 1440,220" fill="#192d4a"/>
+        <polygon points="1280,40 1230,82 1260,75 1280,95 1305,78 1330,85" fill="#e8f1f8"/>
+    </svg>
+
+    <!-- ĐOÀN TUẦN LỘC DẪN ĐẦU KÉO XE ÔNG GIÀ NOEL (ĐÃ TÁCH LỚP TRANSFORM CHUẨN XÁC) -->
+    <div class="santa-sky-container">
+        <svg viewBox="0 0 540 140" width="100%" height="100%">
+            <defs>
+                <linearGradient id="magicTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffd700" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#ffeaa7" stop-opacity="0.85"/>
+                </linearGradient>
+            </defs>
+
+            <!-- 1. Dải bụi phép thuật phía sau cùng (bên trái) -->
+            <path d="M 5,88 Q 65,68 125,84 Q 65,98 5,88 Z" fill="url(#magicTrailGrad)"/>
+            <circle cx="50" cy="75" r="2" fill="#fff"/>
+            <circle cx="80" cy="90" r="2.5" fill="#ffd700"/>
+            <circle cx="105" cy="72" r="2" fill="#fff"/>
+
+            <!-- 2. Cỗ xe trượt tuyết & Ông già Noel (Ở phía sau, x từ 115 đến 215) -->
+            <g class="sleigh-anim">
+                <path d="M 115,98 L 195,98 Q 212,98 215,84" fill="none" stroke="#f1c40f" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="135" y1="88" x2="135" y2="98" stroke="#f1c40f" stroke-width="3"/>
+                <line x1="175" y1="88" x2="175" y2="98" stroke="#f1c40f" stroke-width="3"/>
+                
+                <circle cx="138" cy="65" r="16" fill="#27ae60"/>
+                <rect x="128" y="52" width="14" height="12" fill="#3498db" transform="rotate(-15 128 52)"/>
+                <rect x="142" y="50" width="12" height="12" fill="#f1c40f" transform="rotate(10 142 50)"/>
+
+                <path d="M 120,62 L 125,88 L 192,88 L 204,68 Q 186,72 175,75 L 155,75 Q 140,60 120,62 Z" fill="#c0392b" stroke="#f1c40f" stroke-width="2"/>
+
+                <g transform="translate(162, 42)">
+                    <path d="M 0,18 Q 10,12 20,18 L 22,34 L -2,34 Z" fill="#e74c3c"/>
+                    <path d="M 16,20 L 28,24" stroke="#e74c3c" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="10" cy="11" r="7" fill="#fad390"/>
+                    <path d="M 4,13 Q 10,26 18,14 Q 12,17 4,13 Z" fill="#ffffff"/>
+                    <path d="M 3,8 Q 10,-3 18,8 Z" fill="#e74c3c"/>
+                    <rect x="2" y="6" width="16" height="3.5" rx="2" fill="#ffffff"/>
+                    <circle cx="1" cy="4" r="2.5" fill="#ffffff"/>
+                </g>
+            </g>
+
+            <!-- 3. Dây cương vàng nối từ xe tới lần lượt 3 chú tuần lộc phía trước -->
+            <path d="M 190,66 Q 235,76 285,64 Q 335,76 380,64 Q 425,76 475,64" fill="none" stroke="#f1c40f" stroke-width="1.6" stroke-dasharray="4,2"/>
+
+            <!-- 4. Tuần lộc số 3 (Cố định vị trí X=250, Y=40) -->
+            <g transform="translate(250, 40)">
+                <g class="deer-anim-3">
+                    <path d="M 12,34 L 4,48 M 16,34 L 10,48" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 34,34 L 44,46 M 38,34 L 48,43" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="24" cy="28" rx="15" ry="8" fill="#935116"/>
+                    <path d="M 33,25 L 40,12 L 46,14 L 38,29 Z" fill="#935116"/>
+                    <ellipse cx="44" cy="12" rx="7" ry="4.5" fill="#935116"/>
+                    <ellipse cx="39" cy="8" rx="3" ry="1.5" fill="#784212" transform="rotate(-30 39 8)"/>
+                    <path d="M 41,8 L 38,0 M 39,4 L 35,3 M 43,8 L 44,0 M 44,4 L 47,2" stroke="#d5dbdb" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="9" cy="25" r="2.5" fill="#f5cba7"/>
+                    <circle cx="50" cy="12" r="2" fill="#2c3e50"/>
+                </g>
+            </g>
+
+            <!-- 5. Tuần lộc số 2 (Cố định vị trí X=345, Y=40) -->
+            <g transform="translate(345, 40)">
+                <g class="deer-anim-2">
+                    <path d="M 12,34 L 3,47 M 16,34 L 9,48" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 34,34 L 45,45 M 38,34 L 49,42" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="24" cy="28" rx="15" ry="8" fill="#a04000"/>
+                    <path d="M 33,25 L 40,12 L 46,14 L 38,29 Z" fill="#a04000"/>
+                    <ellipse cx="44" cy="12" rx="7" ry="4.5" fill="#a04000"/>
+                    <path d="M 41,8 L 38,0 M 39,4 L 35,3 M 43,8 L 44,0 M 44,4 L 47,2" stroke="#d5dbdb" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="9" cy="25" r="2.5" fill="#f5cba7"/>
+                    <circle cx="50" cy="12" r="2" fill="#2c3e50"/>
+                </g>
+            </g>
+
+            <!-- 6. Tuần lộc số 1 - Rudolph mũi đỏ dẫn đầu (Cố định vị trí X=440, Y=40) -->
+            <g transform="translate(440, 40)">
+                <g class="deer-anim-1">
+                    <path d="M 12,34 L 3,47 M 16,34 L 9,48" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 34,34 L 45,45 M 38,34 L 49,42" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="24" cy="28" rx="15" ry="8" fill="#873600"/>
+                    <path d="M 33,25 L 40,12 L 46,14 L 38,29 Z" fill="#873600"/>
+                    <ellipse cx="44" cy="12" rx="7" ry="4.5" fill="#873600"/>
+                    <line x1="35" y1="21" x2="41" y2="23" stroke="#e74c3c" stroke-width="3"/>
+                    <circle cx="41" cy="24" r="2" fill="#f1c40f"/>
+                    <path d="M 41,8 L 38,0 M 39,4 L 35,3 M 43,8 L 44,0 M 44,4 L 47,2" stroke="#f2f3f4" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="9" cy="25" r="2.5" fill="#f5cba7"/>
+                    <circle class="rudolph-nose" cx="51" cy="12" r="3.4" fill="#ff1e1e"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- NGÔI NHÀ GỖ BẮC ÂU PHỦ TUYẾT -->
+    <div class="cabin-container">
+        <svg viewBox="0 0 220 190" width="100%" height="100%">
+            <circle class="smoke-puff" cx="162" cy="32" r="7" fill="#ecf0f1"/>
+            <circle class="smoke-puff" cx="166" cy="28" r="9" fill="#bdc3c7"/>
+            <circle class="smoke-puff" cx="160" cy="30" r="6" fill="#ffffff"/>
+
+            <rect x="148" y="34" width="24" height="38" fill="#922b21" stroke="#641e16" stroke-width="2"/>
+            <rect x="145" y="30" width="30" height="6" rx="2" fill="#ffffff"/>
+
+            <rect x="30" y="85" width="160" height="95" rx="4" fill="#6e3b1e" stroke="#4a2511" stroke-width="2"/>
+            <line x1="30" y1="101" x2="190" y2="101" stroke="#4a2511" stroke-width="2"/>
+            <line x1="30" y1="117" x2="190" y2="117" stroke="#4a2511" stroke-width="2"/>
+            <line x1="30" y1="133" x2="190" y2="133" stroke="#4a2511" stroke-width="2"/>
+            <line x1="30" y1="149" x2="190" y2="149" stroke="#4a2511" stroke-width="2"/>
+            <line x1="30" y1="165" x2="190" y2="165" stroke="#4a2511" stroke-width="2"/>
+
+            <polygon points="30,85 110,25 190,85" fill="#5d3118" stroke="#4a2511" stroke-width="2"/>
+            <circle class="window-light" cx="110" cy="60" r="11" fill="#f9ca24" stroke="#4a2511" stroke-width="2.5"/>
+            <line x1="110" y1="49" x2="110" y2="71" stroke="#4a2511" stroke-width="2"/>
+            <line x1="99" y1="60" x2="121" y2="60" stroke="#4a2511" stroke-width="2"/>
+
+            <polygon points="12,92 110,16 208,92 198,98 110,30 22,98" fill="#922b21"/>
+            <path d="M 10,88 Q 60,48 110,12 Q 160,48 210,88 Q 205,98 195,93 Q 185,100 175,90 Q 140,60 110,26 Q 80,60 45,90 Q 35,100 25,93 Q 15,98 10,88 Z" fill="#ffffff"/>
+
+            <rect x="52" y="115" width="42" height="65" rx="4" fill="#4a2511" stroke="#2c1508" stroke-width="2"/>
+            <circle cx="86" cy="150" r="3" fill="#f1c40f"/>
+            <circle cx="73" cy="134" r="10" fill="none" stroke="#1e8449" stroke-width="4.5"/>
+            <circle cx="73" cy="125" r="2.5" fill="#e74c3c"/>
+            <circle cx="66" cy="136" r="2" fill="#f1c40f"/>
+            <circle cx="80" cy="136" r="2" fill="#f1c40f"/>
+
+            <rect class="window-light" x="118" y="115" width="48" height="42" rx="3" fill="#f9ca24" stroke="#4a2511" stroke-width="3"/>
+            <line x1="142" y1="115" x2="142" y2="157" stroke="#4a2511" stroke-width="2.5"/>
+            <line x1="118" y1="136" x2="166" y2="136" stroke="#4a2511" stroke-width="2.5"/>
+            <rect x="114" y="155" width="56" height="7" rx="3.5" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <!-- CÂY THÔNG NOEL 3 TẦNG & HỘP QUÀ -->
+    <div class="tree-container">
+        <svg viewBox="0 0 200 240" width="100%" height="100%">
+            <rect x="83" y="185" width="24" height="35" fill="#5d3118" stroke="#3e1f0e" stroke-width="2"/>
+            <path d="M 20,190 Q 95,165 170,190 L 135,130 Q 95,115 55,130 Z" fill="#145a32" stroke="#0b3b20" stroke-width="2"/>
+            <path d="M 20,190 Q 40,180 60,188 Q 80,178 95,186 Q 115,178 135,188 Q 155,180 170,190 Q 150,195 130,191 Q 95,196 60,191 Q 40,195 20,190 Z" fill="#eaf2f8"/>
+
+            <path d="M 34,140 Q 95,120 156,140 L 125,85 Q 95,72 65,85 Z" fill="#196f3d" stroke="#114b29" stroke-width="2"/>
+            <path d="M 34,140 Q 55,132 75,139 Q 95,131 115,139 Q 135,132 156,140 Q 135,145 115,141 Q 95,145 75,141 Q 55,145 34,140 Z" fill="#ffffff"/>
+
+            <path d="M 48,92 Q 95,78 142,92 L 95,30 Z" fill="#229954" stroke="#145a32" stroke-width="2"/>
+            <path d="M 48,92 Q 72,85 95,91 Q 118,85 142,92 Q 118,96 95,94 Q 72,96 48,92 Z" fill="#ffffff"/>
+
+            <path d="M 65,75 Q 95,88 122,72" fill="none" stroke="#f1c40f" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <path d="M 52,122 Q 95,138 138,118" fill="none" stroke="#f1c40f" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <path d="M 38,172 Q 95,188 152,168" fill="none" stroke="#f1c40f" stroke-width="2.5" stroke-dasharray="4,3"/>
+
+            <circle class="ornament-blink-1" cx="85" cy="65" r="4.5" fill="#e74c3c"/>
+            <circle class="ornament-blink-2" cx="108" cy="78" r="4" fill="#3498db"/>
+            <circle class="ornament-blink-2" cx="72" cy="112" r="5" fill="#f1c40f"/>
+            <circle class="ornament-blink-1" cx="118" cy="115" r="5" fill="#e74c3c"/>
+            <circle class="ornament-blink-1" cx="95" cy="105" r="4.5" fill="#9b59b6"/>
+            <circle class="ornament-blink-2" cx="60" cy="162" r="5.5" fill="#e74c3c"/>
+            <circle class="ornament-blink-1" cx="95" cy="158" r="5.5" fill="#3498db"/>
+            <circle class="ornament-blink-2" cx="132" cy="165" r="5.5" fill="#f1c40f"/>
+
+            <polygon class="tree-star" points="95,10 99,21 111,21 101,28 105,39 95,32 85,39 89,28 79,21 91,21" fill="#f1c40f" stroke="#d4ac0d" stroke-width="1.5"/>
+
+            <g transform="translate(32, 195)">
+                <rect x="0" y="5" width="32" height="26" rx="2" fill="#c0392b" stroke="#922b21" stroke-width="1.5"/>
+                <rect x="13" y="5" width="6" height="26" fill="#f1c40f"/>
+                <rect x="0" y="15" width="32" height="6" fill="#f1c40f"/>
+                <path d="M 16,5 Q 8,-2 11,5 M 16,5 Q 24,-2 21,5" fill="none" stroke="#f1c40f" stroke-width="2.5"/>
+            </g>
+            <g transform="translate(125, 198)">
+                <rect x="0" y="5" width="28" height="23" rx="2" fill="#2980b9" stroke="#1f618d" stroke-width="1.5"/>
+                <rect x="11" y="5" width="6" height="23" fill="#e74c3c"/>
+                <rect x="0" y="14" width="28" height="5" fill="#e74c3c"/>
+                <path d="M 14,5 Q 7,-2 10,5 M 14,5 Q 21,-2 18,5" fill="none" stroke="#e74c3c" stroke-width="2.5"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- KẸO GẬY, NGƯỜI BÁNH GỪNG & NGƯỜI TUYẾT -->
+    <div class="right-scene">
+        <svg viewBox="0 0 280 210" width="100%" height="100%">
+            <g transform="translate(12, 118) rotate(-12)">
+                <path d="M 12,68 L 12,22 A 12,12 0 0,1 36,22 L 36,28" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+                <path d="M 12,68 L 12,22 A 12,12 0 0,1 36,22 L 36,28" fill="none" stroke="#e74c3c" stroke-width="10" stroke-linecap="round" stroke-dasharray="7,7"/>
+            </g>
+
+            <g class="gingerbread-group">
+                <line x1="42" y1="132" x2="98" y2="132" stroke="#b9770e" stroke-width="16" stroke-linecap="round"/>
+                <line x1="56" y1="158" x2="48" y2="184" stroke="#b9770e" stroke-width="16" stroke-linecap="round"/>
+                <line x1="84" y1="158" x2="92" y2="184" stroke="#b9770e" stroke-width="16" stroke-linecap="round"/>
+                <rect x="53" y="122" width="34" height="44" rx="15" fill="#b9770e"/>
+                <circle cx="70" cy="104" r="20" fill="#b9770e"/>
+                
+                <path d="M 41,126 Q 45,132 41,138" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 99,126 Q 95,132 99,138" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 43,178 Q 50,175 55,180" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 85,180 Q 90,175 97,178" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+                <circle cx="63" cy="100" r="2.8" fill="#ffffff"/>
+                <circle cx="77" cy="100" r="2.8" fill="#ffffff"/>
+                <circle cx="59" cy="106" r="2.5" fill="#ff7675" opacity="0.7"/>
+                <circle cx="81" cy="106" r="2.5" fill="#ff7675" opacity="0.7"/>
+                <path d="M 63,110 Q 70,117 77,110" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+                <polygon points="70,123 61,118 61,128" fill="#e74c3c"/>
+                <polygon points="70,123 79,118 79,128" fill="#e74c3c"/>
+                <circle cx="70" cy="123" r="2.5" fill="#f1c40f"/>
+
+                <circle cx="70" cy="136" r="3.5" fill="#2ecc71"/>
+                <circle cx="70" cy="148" r="3.5" fill="#e74c3c"/>
+            </g>
+
+            <g class="snowman-group">
+                <path d="M 162,115 L 132,96 M 142,102 L 136,90 M 145,105 L 133,108" stroke="#5d3118" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 228,115 L 258,94 M 248,101 L 254,88 M 245,104 L 258,106" stroke="#5d3118" stroke-width="4" stroke-linecap="round"/>
+
+                <circle cx="195" cy="152" r="38" fill="#ffffff" stroke="#d6eaf8" stroke-width="2"/>
+                <circle cx="195" cy="104" r="28" fill="#ffffff" stroke="#d6eaf8" stroke-width="2"/>
+                <circle cx="195" cy="64" r="21" fill="#ffffff" stroke="#d6eaf8" stroke-width="2"/>
+
+                <path d="M 176,82 Q 195,89 214,82" fill="none" stroke="#c0392b" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 206,84 L 214,114 L 203,116 L 198,86 Z" fill="#c0392b"/>
+                <line x1="204" y1="114" x2="203" y2="120" stroke="#f1c40f" stroke-width="2"/>
+                <line x1="212" y1="113" x2="213" y2="119" stroke="#f1c40f" stroke-width="2"/>
+
+                <circle cx="188" cy="58" r="2.6" fill="#2c3e50"/>
+                <circle cx="202" cy="58" r="2.6" fill="#2c3e50"/>
+                <polygon points="195,62 195,68 214,66" fill="#e67e22"/>
+                <circle cx="187" cy="71" r="1.6" fill="#2c3e50"/>
+                <circle cx="191" cy="73" r="1.6" fill="#2c3e50"/>
+                <circle cx="196" cy="73" r="1.6" fill="#2c3e50"/>
+                <circle cx="201" cy="71" r="1.6" fill="#2c3e50"/>
+
+                <circle cx="195" cy="100" r="3" fill="#2c3e50"/>
+                <circle cx="195" cy="113" r="3" fill="#2c3e50"/>
+                <circle cx="195" cy="142" r="3.5" fill="#2c3e50"/>
+                <circle cx="195" cy="158" r="3.5" fill="#2c3e50"/>
+
+                <rect x="171" y="42" width="48" height="6" rx="3" fill="#2c3e50"/>
+                <rect x="179" y="18" width="32" height="25" rx="2" fill="#2c3e50"/>
+                <rect x="179" y="36" width="32" height="5" fill="#c0392b"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Nền tuyết trắng tiền cảnh -->
+    <div class="snow-ground"></div>
+
+    <!-- PHONG BÌ & LÁ THƯ ĐỘNG -->
+    <div class="wrapper" id="envelopeWrapper" onclick="handleEnvelopeClick()">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="seal">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7e5109" stroke-width="2" stroke-linecap="round">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                    <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+                    <polyline points="9,5 12,8 15,5"/>
+                    <polyline points="9,19 12,16 15,19"/>
+                    <polyline points="5,9 8,12 5,15"/>
+                    <polyline points="19,9 16,12 19,15"/>
+                </svg>
+            </div>
+            
+            <div class="letter">
+                <h1>Merry Christmas!</h1>
+                <p>
+                    Giáng sinh không chỉ là mùa của những món quà, mà còn là dịp để trân trọng những người khiến hành trình của chúng ta trở nên ấm áp hơn.
+                </p>
+                <div class="letter-footer-decor">
+                    <svg viewBox="0 0 120 32" width="120" height="32">
+                        <path d="M 10,16 Q 35,8 55,16 Q 35,24 10,16 Z" fill="#27ae60"/>
+                        <path d="M 110,16 Q 85,8 65,16 Q 85,24 110,16 Z" fill="#27ae60"/>
+                        <circle cx="56" cy="16" r="3.5" fill="#e74c3c"/>
+                        <circle cx="64" cy="16" r="3.5" fill="#e74c3c"/>
+                        <circle cx="60" cy="11" r="3.5" fill="#f1c40f"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="hint" id="hintText">Chạm vào phong bì để mở thư</div>
+    </div>
+
+
+    <script>
+        const wrapper = document.getElementById('envelopeWrapper');
+        const hintText = document.getElementById('hintText');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicText = document.getElementById('musicText');
+        const bgMusic = document.getElementById('bgMusic');
+
+        let isPlaying = false;
+        let audioCtx = null;
+        let melodyTimer = null;
+        let noteIndex = 0;
+
+        const NOTES = {
+            G3: 196.00, A3: 220.00, B3: 246.94,
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, REST: 0
+        };
+
+        const MELODY = [
+            { f: NOTES.G4, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.D5, d: 0.25 }, { f: NOTES.Fs4, d: 0.25 },
+            { f: NOTES.G5, d: 0.45 }, { f: NOTES.Fs5, d: 0.35 }, { f: NOTES.E5, d: 0.35 }, { f: NOTES.D5, d: 0.55 },
+            { f: NOTES.REST, d: 0.25 },
+
+            { f: NOTES.A4, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.C5, d: 0.25 }, { f: NOTES.B4, d: 0.25 },
+            { f: NOTES.A4, d: 0.35 }, { f: NOTES.G4, d: 0.35 }, { f: NOTES.E4, d: 0.65 },
+            { f: NOTES.REST, d: 0.25 },
+
+            { f: NOTES.G4, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.D5, d: 0.25 }, { f: NOTES.Fs4, d: 0.25 },
+            { f: NOTES.G5, d: 0.45 }, { f: NOTES.Fs5, d: 0.35 }, { f: NOTES.E5, d: 0.35 }, { f: NOTES.D5, d: 0.55 },
+            { f: NOTES.REST, d: 0.25 },
+
+            { f: NOTES.C5, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.A4, d: 0.25 }, { f: NOTES.Gs4, d: 0.25 },
+            { f: NOTES.A4, d: 0.45 }, { f: NOTES.E4, d: 0.35 }, { f: NOTES.G4, d: 0.7 },
+            { f: NOTES.REST, d: 0.3 },
+
+            { f: NOTES.B4, d: 0.35 }, { f: NOTES.C5, d: 0.35 }, { f: NOTES.D5, d: 0.45 }, { f: NOTES.B4, d: 0.45 },
+            { f: NOTES.C5, d: 0.35 }, { f: NOTES.A4, d: 0.35 }, { f: NOTES.B4, d: 0.35 }, { f: NOTES.G4, d: 0.35 },
+            { f: NOTES.A4, d: 0.4 }, { f: NOTES.Fs4, d: 0.4 }, { f: NOTES.G4, d: 1.0 },
+            { f: NOTES.REST, d: 0.6 }
+        ];
+
+        function playBellNote(freq, duration) {
+            if (!audioCtx || freq === 0) return;
+
+            const now = audioCtx.currentTime;
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, now);
+
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.08, now);
+
+            gainNode.gain.setValueAtTime(0.001, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.6);
+
+            osc1.connect(gainNode);
+            osc2.connect(subGain);
+            subGain.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration * 1.6);
+            osc2.stop(now + duration * 1.6);
+        }
+
+        function startSynthMelody() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            function scheduleNext() {
+                if (!isPlaying) return;
+                const note = MELODY[noteIndex];
+                playBellNote(note.f, note.d);
+                noteIndex = (noteIndex + 1) % MELODY.length;
+                melodyTimer = setTimeout(scheduleNext, note.d * 1000);
+            }
+            scheduleNext();
+        }
+
+        function stopSynthMelody() {
+            clearTimeout(melodyTimer);
+        }
+
+        function startMusic() {
+            if (isPlaying) return;
+            isPlaying = true;
+            musicBtn.classList.add('playing');
+            musicText.innerText = "Đang phát: All I Want For Christmas...";
+
+            bgMusic.play().catch(() => {
+                startSynthMelody();
+            });
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            musicBtn.classList.remove('playing');
+            musicText.innerText = "Bật nhạc Giáng Sinh";
+            bgMusic.pause();
+            stopSynthMelody();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function handleEnvelopeClick() {
+            wrapper.classList.toggle('open');
+            if (wrapper.classList.contains('open')) {
+                hintText.innerText = "Chạm để đóng / mở lại thiệp";
+                if (!isPlaying) startMusic();
+            } else {
+                hintText.innerText = "Chạm vào phong bì để mở thư";
+            }
+        }
+
+        window.onload = () => {
+            createLights();
+            createStars();
+            setTimeout(() => {
+                wrapper.classList.add('open');
+                hintText.innerText = "Chạm để đóng / mở lại thiệp";
+                startMusic();
+            }, 1200);
+        };
+
+        document.body.addEventListener('click', function firstInteraction() {
+            if (isPlaying && audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            } else if (!isPlaying && wrapper.classList.contains('open')) {
+                startMusic();
+            }
+            document.body.removeEventListener('click', firstInteraction);
+        }, { once: true });
+
+        function createLights() {
+            const rope = document.getElementById('lightRope');
+            const bulbCount = Math.floor(window.innerWidth / 45);
+            for (let i = 0; i < bulbCount; i++) {
+                const bulb = document.createElement('div');
+                bulb.classList.add('bulb');
+                rope.appendChild(bulb);
+            }
+        }
+
+        function createStars() {
+            for (let i = 0; i < 55; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 2.8 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.top = Math.random() * 55 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            const size = Math.random() * 6 + 3;
+            snowflake.style.width = size + 'px';
+            snowflake.style.height = size + 'px';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.opacity = Math.random() * 0.75 + 0.25;
+            const duration = Math.random() * 5 + 4;
+            snowflake.style.animationDuration = duration + 's';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createSnowflake, 100);
+    </script>
+</body>
+</html>
