@@ -336,15 +336,15 @@
             100% { transform: translateY(105vh) translateX(-10px); }
         }
 
-        /* ================= PHONG BÌ & LÁ THƯ ĐỘNG ================= */
+        /* ================= PHONG BÌ & LÁ THƯ KÉO THẢ TỰ DO ================= */
         .wrapper {
             position: relative;
             z-index: 20;
-            margin-top: 90px;
+            margin-top: 130px; /* Hạ phong bì xuống thấp hơn để khi mở thư không bị chạm mép trên */
             cursor: pointer;
             transition: transform 0.3s ease;
         }
-        .wrapper:hover {
+        .wrapper:not(.open):hover {
             transform: scale(1.03);
         }
 
@@ -403,6 +403,7 @@
             transition: opacity 0.3s ease 0.3s, transform 0.3s ease 0.3s;
         }
 
+        /* Tờ thư */
         .letter {
             position: absolute;
             bottom: 10px;
@@ -410,14 +411,65 @@
             width: 320px;
             height: 200px;
             background: #fffdf7;
-            border-radius: 8px;
-            padding: 16px 18px;
+            border-radius: 10px;
+            padding: 20px 20px 16px;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
             z-index: 2;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.8s ease;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.7s ease;
             overflow: hidden;
             border: 2px dashed #218c74;
+            user-select: none; /* Chống bôi đen chữ khi kéo di chuyển */
+        }
+
+        /* Nút đóng thư (chỉ hiện khi mở thư) */
+        .close-letter-btn {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(192, 57, 43, 0.12);
+            color: #c0392b;
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 26px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+        }
+
+        .close-letter-btn:hover {
+            background: #c0392b;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .wrapper.open .close-letter-btn {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Nhãn chỉ dẫn kéo thả trên thư */
+        .drag-badge {
+            display: inline-block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #218c74;
+            background: rgba(33, 140, 116, 0.1);
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.6s;
+        }
+
+        .wrapper.open .drag-badge {
+            opacity: 1;
         }
 
         .letter h1 {
@@ -431,8 +483,8 @@
         .letter p {
             font-family: 'Dancing Script', cursive;
             color: #2c3e50;
-            font-size: 18.5px;
-            line-height: 1.35;
+            font-size: 19px;
+            line-height: 1.38;
         }
 
         .letter-footer-decor {
@@ -478,14 +530,26 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        /* Mở rộng chiều cao lá thư khi mở để chứa trọn lời chúc của HMU MIC */
+        /* Khi mở: Căn vừa tầm mắt, không tràn mép trên và bật con trỏ kéo thả */
         .wrapper.open .letter {
-            transform: translateY(-175px);
-            height: 335px;
-            z-index: 6;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s, 
-                        height 0.8s ease 0.5s, 
-                        z-index 0.1s ease 0.5s;
+            transform: translateY(-135px);
+            height: 350px;
+            z-index: 35;
+            cursor: grab;
+            touch-action: none; /* Hỗ trợ kéo mượt bằng ngón tay trên điện thoại */
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.4s, 
+                        height 0.7s ease 0.4s, 
+                        z-index 0.1s ease 0.4s;
+        }
+
+        .wrapper.open .letter:active {
+            cursor: grabbing;
+        }
+
+        /* Tắt transition khi đang kéo để thư bám sát chuột/ngón tay ngay lập tức */
+        .wrapper.open .letter.dragging {
+            transition: none !important;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.65);
         }
 
         @media (max-width: 900px) {
@@ -500,7 +564,7 @@
             .envelope { width: 320px; }
             .flap, .pocket { border-left-width: 160px; border-right-width: 160px; }
             .letter { width: 290px; }
-            .wrapper.open .letter { height: 350px; transform: translateY(-185px); }
+            .wrapper.open .letter { height: 365px; transform: translateY(-140px); }
         }
     </style>
 </head>
@@ -778,9 +842,9 @@
     <!-- Nền tuyết trắng tiền cảnh -->
     <div class="snow-ground"></div>
 
-    <!-- Phong bì & Lá thư động -->
-    <div class="wrapper" id="envelopeWrapper" onclick="handleEnvelopeClick()">
-        <div class="envelope">
+    <!-- Phong bì & Lá thư động (Kéo thả được khi mở) -->
+    <div class="wrapper" id="envelopeWrapper">
+        <div class="envelope" id="envelopeBox">
             <div class="flap"></div>
             <div class="pocket"></div>
             <div class="seal">
@@ -796,7 +860,9 @@
                 </svg>
             </div>
             
-            <div class="letter">
+            <div class="letter" id="draggableLetter">
+                <button class="close-letter-btn" id="closeLetterBtn" title="Gấp thư lại">&times;</button>
+                <div class="drag-badge">✋ Giữ & kéo để di chuyển thư</div>
                 <h1>Merry Christmas!</h1>
                 <p>
                     Giáng sinh đã về, HMU MIC xin gửi đến tất cả các bạn những lời chúc tốt đẹp nhất. Chúc mọi người có một mùa lễ hội thật an lành, ấm áp và ngập tràn niềm vui bên gia đình, bạn bè. Mong rằng mỗi người đều sẽ có những khoảnh khắc thật ý nghĩa, những nụ cười thật rạng rỡ và một mùa Giáng sinh trọn vẹn yêu thương!
@@ -817,6 +883,8 @@
 
     <script>
         const wrapper = document.getElementById('envelopeWrapper');
+        const letter = document.getElementById('draggableLetter');
+        const closeLetterBtn = document.getElementById('closeLetterBtn');
         const hintText = document.getElementById('hintText');
         const musicBtn = document.getElementById('musicBtn');
         const musicText = document.getElementById('musicText');
@@ -824,6 +892,11 @@
 
         let isPlaying = false;
         let userMuted = false;
+
+        // Tọa độ kéo thả lá thư
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let currentX = 0, currentY = -135; // Vị trí mặc định khi mở thư
 
         function startMusic() {
             if (isPlaying || userMuted) return;
@@ -854,16 +927,78 @@
             }
         }
 
-        function handleEnvelopeClick() {
-            wrapper.classList.toggle('open');
-            if (wrapper.classList.contains('open')) {
-                hintText.innerText = "Chạm để đóng / mở lại thiệp";
-                if (!isPlaying && !userMuted) startMusic();
-            } else {
-                hintText.innerText = "Chạm vào phong bì để mở thư";
-            }
+        function openEnvelope() {
+            if (wrapper.classList.contains('open')) return;
+            wrapper.classList.add('open');
+            currentX = 0;
+            currentY = window.innerWidth <= 600 ? -140 : -135;
+            letter.style.transform = `translate(${currentX}px, ${currentY}px)`;
+            hintText.innerText = "Kéo thư tự do hoặc bấm × để gấp lại";
+            if (!isPlaying && !userMuted) startMusic();
         }
 
+        function closeEnvelope(e) {
+            if (e) e.stopPropagation();
+            wrapper.classList.remove('open');
+            letter.style.transform = ''; // Trả thư về vị trí ban đầu trong phong bì
+            hintText.innerText = "Chạm vào phong bì để mở thư";
+        }
+
+        // Bấm vào phong bì để mở
+        wrapper.addEventListener('click', (e) => {
+            if (!wrapper.classList.contains('open')) {
+                openEnvelope();
+            }
+        });
+
+        // Bấm nút × trên góc thư để gấp thư lại
+        closeLetterBtn.addEventListener('click', closeEnvelope);
+
+        // ================= XỬ LÝ KÉO THẢ LÁ THƯ (CHUỘT & CẢM ỨNG) =================
+        function onDragStart(e) {
+            if (!wrapper.classList.contains('open')) return;
+            if (e.target === closeLetterBtn) return;
+
+            isDragging = true;
+            letter.classList.add('dragging');
+
+            const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
+            startX = clientX - currentX;
+            startY = clientY - currentY;
+        }
+
+        function onDragMove(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+
+            const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
+            currentX = clientX - startX;
+            currentY = clientY - startY;
+
+            letter.style.transform = `translate(${currentX}px, ${currentY}px)`;
+        }
+
+        function onDragEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            letter.classList.remove('dragging');
+        }
+
+        // Sự kiện chuột (Máy tính)
+        letter.addEventListener('mousedown', onDragStart);
+        window.addEventListener('mousemove', onDragMove);
+        window.addEventListener('mouseup', onDragEnd);
+
+        // Sự kiện cảm ứng (Điện thoại)
+        letter.addEventListener('touchstart', onDragStart, { passive: false });
+        window.addEventListener('touchmove', onDragMove, { passive: false });
+        window.addEventListener('touchend', onDragEnd);
+
+        // ================= KHỞI TẠO HIỆU ỨNG NỀN & NHẠC =================
         window.addEventListener('DOMContentLoaded', () => {
             createLights();
             createStars();
