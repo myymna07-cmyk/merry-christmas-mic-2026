@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas - Thiệp Giáng Sinh Động & Nhạc Nền</title>
+    <title>Merry Christmas - Thiệp Giáng Sinh Động</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -171,7 +171,7 @@
             z-index: 4;
         }
 
-        /* ================= ĐOÀN TUẦN LỘC KÉO XE ÔNG GIÀ NOEL (ĐÃ SỬA LỖI TỌA ĐỘ) ================= */
+        /* ================= ĐOÀN TUẦN LỘC DẪN ĐẦU KÉO XE ÔNG GIÀ NOEL ================= */
         .santa-sky-container {
             position: absolute;
             top: 10%;
@@ -201,7 +201,6 @@
             }
         }
 
-        /* Animation chạy cho lớp con bên trong để không ghi đè vị trí X, Y của lớp cha */
         .deer-anim-1 {
             transform-box: fill-box;
             transform-origin: center;
@@ -502,10 +501,12 @@
 </head>
 <body>
 
+    <!-- File nhạc nền khớp với tên file nhac.mp3 trên GitHub -->
     <audio id="bgMusic" loop preload="auto">
         <source src="nhac.mp3" type="audio/mpeg">
     </audio>
 
+    <!-- Nút điều khiển bật/tắt nhạc -->
     <button class="music-control" id="musicBtn" onclick="toggleMusic()">
         <div class="music-bars">
             <span></span><span></span><span></span><span></span>
@@ -513,9 +514,11 @@
         <span id="musicText">Bật nhạc Giáng Sinh</span>
     </button>
 
+    <!-- Dây đèn trang trí -->
     <div class="light-wire"></div>
     <div class="light-rope" id="lightRope"></div>
 
+    <!-- Mặt trăng -->
     <div class="moon"></div>
 
     <!-- Dãy núi tuyết nền xa -->
@@ -530,7 +533,7 @@
         <polygon points="1280,40 1230,82 1260,75 1280,95 1305,78 1330,85" fill="#e8f1f8"/>
     </svg>
 
-    <!-- ĐOÀN TUẦN LỘC DẪN ĐẦU KÉO XE ÔNG GIÀ NOEL (ĐÃ TÁCH LỚP TRANSFORM CHUẨN XÁC) -->
+    <!-- Đoàn tuần lộc dẫn đầu kéo xe Ông già Noel -->
     <div class="santa-sky-container">
         <svg viewBox="0 0 540 140" width="100%" height="100%">
             <defs>
@@ -540,13 +543,12 @@
                 </linearGradient>
             </defs>
 
-            <!-- 1. Dải bụi phép thuật phía sau cùng (bên trái) -->
             <path d="M 5,88 Q 65,68 125,84 Q 65,98 5,88 Z" fill="url(#magicTrailGrad)"/>
             <circle cx="50" cy="75" r="2" fill="#fff"/>
             <circle cx="80" cy="90" r="2.5" fill="#ffd700"/>
             <circle cx="105" cy="72" r="2" fill="#fff"/>
 
-            <!-- 2. Cỗ xe trượt tuyết & Ông già Noel (Ở phía sau, x từ 115 đến 215) -->
+            <!-- Cỗ xe trượt tuyết & Ông già Noel -->
             <g class="sleigh-anim">
                 <path d="M 115,98 L 195,98 Q 212,98 215,84" fill="none" stroke="#f1c40f" stroke-width="3.5" stroke-linecap="round"/>
                 <line x1="135" y1="88" x2="135" y2="98" stroke="#f1c40f" stroke-width="3"/>
@@ -569,10 +571,10 @@
                 </g>
             </g>
 
-            <!-- 3. Dây cương vàng nối từ xe tới lần lượt 3 chú tuần lộc phía trước -->
+            <!-- Dây cương vàng -->
             <path d="M 190,66 Q 235,76 285,64 Q 335,76 380,64 Q 425,76 475,64" fill="none" stroke="#f1c40f" stroke-width="1.6" stroke-dasharray="4,2"/>
 
-            <!-- 4. Tuần lộc số 3 (Cố định vị trí X=250, Y=40) -->
+            <!-- Tuần lộc số 3 -->
             <g transform="translate(250, 40)">
                 <g class="deer-anim-3">
                     <path d="M 12,34 L 4,48 M 16,34 L 10,48" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
@@ -587,7 +589,7 @@
                 </g>
             </g>
 
-            <!-- 5. Tuần lộc số 2 (Cố định vị trí X=345, Y=40) -->
+            <!-- Tuần lộc số 2 -->
             <g transform="translate(345, 40)">
                 <g class="deer-anim-2">
                     <path d="M 12,34 L 3,47 M 16,34 L 9,48" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
@@ -601,7 +603,7 @@
                 </g>
             </g>
 
-            <!-- 6. Tuần lộc số 1 - Rudolph mũi đỏ dẫn đầu (Cố định vị trí X=440, Y=40) -->
+            <!-- Tuần lộc số 1 (Rudolph mũi đỏ dẫn đầu) -->
             <g transform="translate(440, 40)">
                 <g class="deer-anim-1">
                     <path d="M 12,34 L 3,47 M 16,34 L 9,48" stroke="#784212" stroke-width="3" stroke-linecap="round"/>
@@ -619,7 +621,7 @@
         </svg>
     </div>
 
-    <!-- NGÔI NHÀ GỖ BẮC ÂU PHỦ TUYẾT -->
+    <!-- Ngôi nhà gỗ Bắc Âu phủ tuyết -->
     <div class="cabin-container">
         <svg viewBox="0 0 220 190" width="100%" height="100%">
             <circle class="smoke-puff" cx="162" cy="32" r="7" fill="#ecf0f1"/>
@@ -658,7 +660,7 @@
         </svg>
     </div>
 
-    <!-- CÂY THÔNG NOEL 3 TẦNG & HỘP QUÀ -->
+    <!-- Cây thông Noel 3 tầng & Hộp quà -->
     <div class="tree-container">
         <svg viewBox="0 0 200 240" width="100%" height="100%">
             <rect x="83" y="185" width="24" height="35" fill="#5d3118" stroke="#3e1f0e" stroke-width="2"/>
@@ -701,7 +703,7 @@
         </svg>
     </div>
 
-    <!-- KẸO GẬY, NGƯỜI BÁNH GỪNG & NGƯỜI TUYẾT -->
+    <!-- Kẹo gậy, Người bánh gừng & Người tuyết -->
     <div class="right-scene">
         <svg viewBox="0 0 280 210" width="100%" height="100%">
             <g transform="translate(12, 118) rotate(-12)">
@@ -771,7 +773,7 @@
     <!-- Nền tuyết trắng tiền cảnh -->
     <div class="snow-ground"></div>
 
-    <!-- PHONG BÌ & LÁ THƯ ĐỘNG -->
+    <!-- Phong bì & Lá thư động (Đóng kín ban đầu, chỉ mở khi bấm vào) -->
     <div class="wrapper" id="envelopeWrapper" onclick="handleEnvelopeClick()">
         <div class="envelope">
             <div class="flap"></div>
@@ -792,7 +794,7 @@
             <div class="letter">
                 <h1>Merry Christmas!</h1>
                 <p>
-                    Giáng sinh không chỉ là mùa của những món quà, mà còn là dịp để trân trọng những người khiến hành trình của chúng ta trở nên ấm áp hơn.
+                    Giáng sinh không chỉ là mùa của những món quà, mà còn là dịp để trân trọng những người khiến hành trình của chúng ta trở nên ấm áp hơn!
                 </p>
                 <div class="letter-footer-decor">
                     <svg viewBox="0 0 120 32" width="120" height="32">
@@ -808,7 +810,6 @@
         <div class="hint" id="hintText">Chạm vào phong bì để mở thư</div>
     </div>
 
-
     <script>
         const wrapper = document.getElementById('envelopeWrapper');
         const hintText = document.getElementById('hintText');
@@ -817,101 +818,15 @@
         const bgMusic = document.getElementById('bgMusic');
 
         let isPlaying = false;
-        let audioCtx = null;
-        let melodyTimer = null;
-        let noteIndex = 0;
-
-        const NOTES = {
-            G3: 196.00, A3: 220.00, B3: 246.94,
-            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, B4: 493.88,
-            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, REST: 0
-        };
-
-        const MELODY = [
-            { f: NOTES.G4, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.D5, d: 0.25 }, { f: NOTES.Fs4, d: 0.25 },
-            { f: NOTES.G5, d: 0.45 }, { f: NOTES.Fs5, d: 0.35 }, { f: NOTES.E5, d: 0.35 }, { f: NOTES.D5, d: 0.55 },
-            { f: NOTES.REST, d: 0.25 },
-
-            { f: NOTES.A4, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.C5, d: 0.25 }, { f: NOTES.B4, d: 0.25 },
-            { f: NOTES.A4, d: 0.35 }, { f: NOTES.G4, d: 0.35 }, { f: NOTES.E4, d: 0.65 },
-            { f: NOTES.REST, d: 0.25 },
-
-            { f: NOTES.G4, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.D5, d: 0.25 }, { f: NOTES.Fs4, d: 0.25 },
-            { f: NOTES.G5, d: 0.45 }, { f: NOTES.Fs5, d: 0.35 }, { f: NOTES.E5, d: 0.35 }, { f: NOTES.D5, d: 0.55 },
-            { f: NOTES.REST, d: 0.25 },
-
-            { f: NOTES.C5, d: 0.25 }, { f: NOTES.B4, d: 0.25 }, { f: NOTES.A4, d: 0.25 }, { f: NOTES.Gs4, d: 0.25 },
-            { f: NOTES.A4, d: 0.45 }, { f: NOTES.E4, d: 0.35 }, { f: NOTES.G4, d: 0.7 },
-            { f: NOTES.REST, d: 0.3 },
-
-            { f: NOTES.B4, d: 0.35 }, { f: NOTES.C5, d: 0.35 }, { f: NOTES.D5, d: 0.45 }, { f: NOTES.B4, d: 0.45 },
-            { f: NOTES.C5, d: 0.35 }, { f: NOTES.A4, d: 0.35 }, { f: NOTES.B4, d: 0.35 }, { f: NOTES.G4, d: 0.35 },
-            { f: NOTES.A4, d: 0.4 }, { f: NOTES.Fs4, d: 0.4 }, { f: NOTES.G4, d: 1.0 },
-            { f: NOTES.REST, d: 0.6 }
-        ];
-
-        function playBellNote(freq, duration) {
-            if (!audioCtx || freq === 0) return;
-
-            const now = audioCtx.currentTime;
-            const osc1 = audioCtx.createOscillator();
-            const osc2 = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-
-            osc1.type = 'sine';
-            osc1.frequency.setValueAtTime(freq, now);
-
-            osc2.type = 'triangle';
-            osc2.frequency.setValueAtTime(freq * 2, now);
-
-            const subGain = audioCtx.createGain();
-            subGain.gain.setValueAtTime(0.08, now);
-
-            gainNode.gain.setValueAtTime(0.001, now);
-            gainNode.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
-            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.6);
-
-            osc1.connect(gainNode);
-            osc2.connect(subGain);
-            subGain.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-
-            osc1.start(now);
-            osc2.start(now);
-            osc1.stop(now + duration * 1.6);
-            osc2.stop(now + duration * 1.6);
-        }
-
-        function startSynthMelody() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            function scheduleNext() {
-                if (!isPlaying) return;
-                const note = MELODY[noteIndex];
-                playBellNote(note.f, note.d);
-                noteIndex = (noteIndex + 1) % MELODY.length;
-                melodyTimer = setTimeout(scheduleNext, note.d * 1000);
-            }
-            scheduleNext();
-        }
-
-        function stopSynthMelody() {
-            clearTimeout(melodyTimer);
-        }
 
         function startMusic() {
             if (isPlaying) return;
-            isPlaying = true;
-            musicBtn.classList.add('playing');
-            musicText.innerText = "Đang phát: All I Want For Christmas...";
-
-            bgMusic.play().catch(() => {
-                startSynthMelody();
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicText.innerText = "Đang phát: All I Want For Christmas...";
+            }).catch(() => {
+                isPlaying = false;
             });
         }
 
@@ -920,7 +835,6 @@
             musicBtn.classList.remove('playing');
             musicText.innerText = "Bật nhạc Giáng Sinh";
             bgMusic.pause();
-            stopSynthMelody();
         }
 
         function toggleMusic() {
@@ -931,6 +845,7 @@
             }
         }
 
+        // Chỉ mở/đóng thư và tự động phát nhạc khi người dùng bấm vào phong bì
         function handleEnvelopeClick() {
             wrapper.classList.toggle('open');
             if (wrapper.classList.contains('open')) {
@@ -941,24 +856,11 @@
             }
         }
 
+        // Chỉ tạo đèn và sao khi tải trang, KHÔNG tự mở thư
         window.onload = () => {
             createLights();
             createStars();
-            setTimeout(() => {
-                wrapper.classList.add('open');
-                hintText.innerText = "Chạm để đóng / mở lại thiệp";
-                startMusic();
-            }, 1200);
         };
-
-        document.body.addEventListener('click', function firstInteraction() {
-            if (isPlaying && audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            } else if (!isPlaying && wrapper.classList.contains('open')) {
-                startMusic();
-            }
-            document.body.removeEventListener('click', firstInteraction);
-        }, { once: true });
 
         function createLights() {
             const rope = document.getElementById('lightRope');
