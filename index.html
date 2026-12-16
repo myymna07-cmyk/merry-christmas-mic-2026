@@ -24,6 +24,67 @@
             position: relative;
         }
 
+        /* ================= MÀN CHÀO MỞ KHÓA ÂM THANH TỰ ĐỘNG ================= */
+        .welcome-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(22, 36, 71, 0.96) 0%, rgba(5, 7, 14, 0.98) 100%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .welcome-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-title {
+            font-family: 'Mountains of Christmas', cursive;
+            color: #f1c40f;
+            font-size: 42px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.6);
+        }
+
+        .welcome-sub {
+            color: #ecf0f1;
+            font-size: 16px;
+            margin-bottom: 28px;
+            max-width: 340px;
+            line-height: 1.5;
+        }
+
+        .enter-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff;
+            border: 2px solid #f1c40f;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(231, 76, 60, 0.7);
+            animation: btnPulse 1.6s infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.06);
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(241, 196, 15, 0.5); }
+            50% { box-shadow: 0 0 32px rgba(241, 196, 15, 0.95); }
+        }
+
         /* ================= NÚT ĐIỀU KHIỂN NHẠC NỀN ================= */
         .music-control {
             position: absolute;
@@ -340,7 +401,7 @@
         .wrapper {
             position: relative;
             z-index: 20;
-            margin-top: 130px; /* Hạ phong bì xuống thấp hơn để khi mở thư không bị chạm mép trên */
+            margin-top: 130px;
             cursor: pointer;
             transition: transform 0.3s ease;
         }
@@ -403,7 +464,6 @@
             transition: opacity 0.3s ease 0.3s, transform 0.3s ease 0.3s;
         }
 
-        /* Tờ thư */
         .letter {
             position: absolute;
             bottom: 10px;
@@ -419,10 +479,9 @@
             transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.7s ease;
             overflow: hidden;
             border: 2px dashed #218c74;
-            user-select: none; /* Chống bôi đen chữ khi kéo di chuyển */
+            user-select: none;
         }
 
-        /* Nút đóng thư (chỉ hiện khi mở thư) */
         .close-letter-btn {
             position: absolute;
             top: 8px;
@@ -453,7 +512,6 @@
             pointer-events: auto;
         }
 
-        /* Nhãn chỉ dẫn kéo thả trên thư */
         .drag-badge {
             display: inline-block;
             font-family: 'Quicksand', sans-serif;
@@ -530,13 +588,12 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        /* Khi mở: Căn vừa tầm mắt, không tràn mép trên và bật con trỏ kéo thả */
         .wrapper.open .letter {
             transform: translateY(-135px);
             height: 350px;
             z-index: 35;
             cursor: grab;
-            touch-action: none; /* Hỗ trợ kéo mượt bằng ngón tay trên điện thoại */
+            touch-action: none;
             transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.4s, 
                         height 0.7s ease 0.4s, 
                         z-index 0.1s ease 0.4s;
@@ -546,7 +603,6 @@
             cursor: grabbing;
         }
 
-        /* Tắt transition khi đang kéo để thư bám sát chuột/ngón tay ngay lập tức */
         .wrapper.open .letter.dragging {
             transition: none !important;
             box-shadow: 0 18px 45px rgba(0,0,0,0.65);
@@ -569,6 +625,13 @@
     </style>
 </head>
 <body>
+
+    <!-- Màn chào mở khóa âm thanh tự động trên mọi trình duyệt/điện thoại -->
+    <div class="welcome-overlay" id="welcomeOverlay" onclick="enterExperience()">
+        <div class="welcome-title">Merry Christmas!</div>
+        <p class="welcome-sub">HMU MIC có một món quà Giáng Sinh đặc biệt gửi đến bạn</p>
+        <button class="enter-btn">Chạm để mở không gian Giáng Sinh</button>
+    </div>
 
     <!-- File nhạc nền -->
     <audio id="bgMusic" loop preload="auto">
@@ -882,6 +945,7 @@
     </div>
 
     <script>
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
         const wrapper = document.getElementById('envelopeWrapper');
         const letter = document.getElementById('draggableLetter');
         const closeLetterBtn = document.getElementById('closeLetterBtn');
@@ -893,14 +957,12 @@
         let isPlaying = false;
         let userMuted = false;
 
-        // Tọa độ kéo thả lá thư
         let isDragging = false;
         let startX = 0, startY = 0;
-        let currentX = 0, currentY = -135; // Vị trí mặc định khi mở thư
+        let currentX = 0, currentY = -135;
 
         function startMusic() {
             if (isPlaying || userMuted) return;
-            
             bgMusic.play().then(() => {
                 isPlaying = true;
                 musicBtn.classList.add('playing');
@@ -927,6 +989,12 @@
             }
         }
 
+        // Bấm vào màn chào: Ẩn màn chào + Bật nhạc tự động 100%
+        function enterExperience() {
+            welcomeOverlay.classList.add('hidden');
+            startMusic();
+        }
+
         function openEnvelope() {
             if (wrapper.classList.contains('open')) return;
             wrapper.classList.add('open');
@@ -940,21 +1008,19 @@
         function closeEnvelope(e) {
             if (e) e.stopPropagation();
             wrapper.classList.remove('open');
-            letter.style.transform = ''; // Trả thư về vị trí ban đầu trong phong bì
+            letter.style.transform = '';
             hintText.innerText = "Chạm vào phong bì để mở thư";
         }
 
-        // Bấm vào phong bì để mở
-        wrapper.addEventListener('click', (e) => {
+        wrapper.addEventListener('click', () => {
             if (!wrapper.classList.contains('open')) {
                 openEnvelope();
             }
         });
 
-        // Bấm nút × trên góc thư để gấp thư lại
         closeLetterBtn.addEventListener('click', closeEnvelope);
 
-        // ================= XỬ LÝ KÉO THẢ LÁ THƯ (CHUỘT & CẢM ỨNG) =================
+        // ================= KÉO THẢ LÁ THƯ =================
         function onDragStart(e) {
             if (!wrapper.classList.contains('open')) return;
             if (e.target === closeLetterBtn) return;
@@ -988,36 +1054,27 @@
             letter.classList.remove('dragging');
         }
 
-        // Sự kiện chuột (Máy tính)
         letter.addEventListener('mousedown', onDragStart);
         window.addEventListener('mousemove', onDragMove);
         window.addEventListener('mouseup', onDragEnd);
 
-        // Sự kiện cảm ứng (Điện thoại)
         letter.addEventListener('touchstart', onDragStart, { passive: false });
         window.addEventListener('touchmove', onDragMove, { passive: false });
         window.addEventListener('touchend', onDragEnd);
 
-        // ================= KHỞI TẠO HIỆU ỨNG NỀN & NHẠC =================
+        // ================= KHỞI TẠO HIỆU ỨNG =================
         window.addEventListener('DOMContentLoaded', () => {
             createLights();
             createStars();
-            startMusic();
-        });
-
-        window.addEventListener('load', () => {
-            startMusic();
-        });
-
-        ['click', 'touchstart', 'keydown'].forEach(eventType => {
-            document.addEventListener(eventType, function unlockAudio() {
-                if (!isPlaying && !userMuted) {
-                    startMusic();
-                }
-                if (isPlaying) {
-                    document.removeEventListener(eventType, unlockAudio);
-                }
-            }, { passive: true });
+            // Thử phát ngay lập tức nếu trình duyệt cho phép
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicText.innerText = "Đang phát: All I Want For Christmas...";
+                welcomeOverlay.classList.add('hidden');
+            }).catch(() => {
+                // Nếu trình duyệt chặn autoplay, giữ màn chào để người dùng chạm 1 lần là phát nhạc ngay
+            });
         });
 
         function createLights() {
