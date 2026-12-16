@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas - Thiệp Giáng Sinh Động</title>
+    <title>Merry Christmas - HMU MIC</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -340,7 +340,7 @@
         .wrapper {
             position: relative;
             z-index: 20;
-            margin-top: 70px;
+            margin-top: 90px;
             cursor: pointer;
             transition: transform 0.3s ease;
         }
@@ -350,7 +350,7 @@
 
         .envelope {
             position: relative;
-            width: 340px;
+            width: 350px;
             height: 220px;
             background: #b33939;
             border-radius: 0 0 12px 12px;
@@ -363,8 +363,8 @@
             left: 0;
             width: 0;
             height: 0;
-            border-left: 170px solid transparent;
-            border-right: 170px solid transparent;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
             border-top: 120px solid #e55039;
             transform-origin: top;
             transition: transform 0.6s ease 0.4s, z-index 0.2s ease 0.4s;
@@ -377,8 +377,8 @@
             left: 0;
             width: 0;
             height: 0;
-            border-left: 170px solid #c0392b;
-            border-right: 170px solid #c0392b;
+            border-left: 175px solid #c0392b;
+            border-right: 175px solid #c0392b;
             border-bottom: 115px solid #96281b;
             border-top: 105px solid transparent;
             border-radius: 0 0 12px 12px;
@@ -407,11 +407,11 @@
             position: absolute;
             bottom: 10px;
             left: 15px;
-            width: 310px;
+            width: 320px;
             height: 200px;
             background: #fffdf7;
             border-radius: 8px;
-            padding: 18px 18px;
+            padding: 16px 18px;
             text-align: center;
             box-shadow: 0 5px 15px rgba(0,0,0,0.25);
             z-index: 2;
@@ -423,20 +423,20 @@
         .letter h1 {
             font-family: 'Mountains of Christmas', cursive;
             color: #c0392b;
-            font-size: 33px;
-            margin-bottom: 8px;
+            font-size: 31px;
+            margin-bottom: 6px;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
 
         .letter p {
             font-family: 'Dancing Script', cursive;
             color: #2c3e50;
-            font-size: 20px;
-            line-height: 1.4;
+            font-size: 18.5px;
+            line-height: 1.35;
         }
 
         .letter-footer-decor {
-            margin-top: 10px;
+            margin-top: 8px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -478,9 +478,10 @@
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
+        /* Mở rộng chiều cao lá thư khi mở để chứa trọn lời chúc của HMU MIC */
         .wrapper.open .letter {
-            transform: translateY(-135px);
-            height: 260px;
+            transform: translateY(-175px);
+            height: 335px;
             z-index: 6;
             transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s, 
                         height 0.8s ease 0.5s, 
@@ -496,12 +497,16 @@
             .cabin-container { display: none; }
             .tree-container { left: -20px; transform: scale(0.65); }
             .right-scene { right: -35px; transform: scale(0.65); }
+            .envelope { width: 320px; }
+            .flap, .pocket { border-left-width: 160px; border-right-width: 160px; }
+            .letter { width: 290px; }
+            .wrapper.open .letter { height: 350px; transform: translateY(-185px); }
         }
     </style>
 </head>
 <body>
 
-    <!-- File nhạc nền khớp với tên file nhac.mp3 trên GitHub -->
+    <!-- File nhạc nền -->
     <audio id="bgMusic" loop preload="auto">
         <source src="nhac.mp3" type="audio/mpeg">
     </audio>
@@ -773,7 +778,7 @@
     <!-- Nền tuyết trắng tiền cảnh -->
     <div class="snow-ground"></div>
 
-    <!-- Phong bì & Lá thư động (Đóng kín ban đầu, chỉ mở khi bấm vào) -->
+    <!-- Phong bì & Lá thư động -->
     <div class="wrapper" id="envelopeWrapper" onclick="handleEnvelopeClick()">
         <div class="envelope">
             <div class="flap"></div>
@@ -794,10 +799,7 @@
             <div class="letter">
                 <h1>Merry Christmas!</h1>
                 <p>
-                    Giáng sinh đã về, HMU MIC xin gửi đến tất cả các bạn những lời chúc tốt đẹp nhất. 
-                    Chúc mọi người có một mùa lễ hội thật an lành, ấm áp và ngập tràn niềm vui bên gia đình, bạn bè. 
-                    Mong rằng mỗi người đều sẽ có những khoảnh khắc thật ý nghĩa, 
-                    những nụ cười thật rạng rỡ và một mùa Giáng sinh trọn vẹn yêu thương!
+                    Giáng sinh đã về, HMU MIC xin gửi đến tất cả các bạn những lời chúc tốt đẹp nhất. Chúc mọi người có một mùa lễ hội thật an lành, ấm áp và ngập tràn niềm vui bên gia đình, bạn bè. Mong rằng mỗi người đều sẽ có những khoảnh khắc thật ý nghĩa, những nụ cười thật rạng rỡ và một mùa Giáng sinh trọn vẹn yêu thương!
                 </p>
                 <div class="letter-footer-decor">
                     <svg viewBox="0 0 120 32" width="120" height="32">
@@ -821,9 +823,11 @@
         const bgMusic = document.getElementById('bgMusic');
 
         let isPlaying = false;
+        let userMuted = false;
 
         function startMusic() {
-            if (isPlaying) return;
+            if (isPlaying || userMuted) return;
+            
             bgMusic.play().then(() => {
                 isPlaying = true;
                 musicBtn.classList.add('playing');
@@ -842,28 +846,44 @@
 
         function toggleMusic() {
             if (isPlaying) {
+                userMuted = true;
                 stopMusic();
             } else {
+                userMuted = false;
                 startMusic();
             }
         }
 
-        // Chỉ mở/đóng thư và tự động phát nhạc khi người dùng bấm vào phong bì
         function handleEnvelopeClick() {
             wrapper.classList.toggle('open');
             if (wrapper.classList.contains('open')) {
                 hintText.innerText = "Chạm để đóng / mở lại thiệp";
-                if (!isPlaying) startMusic();
+                if (!isPlaying && !userMuted) startMusic();
             } else {
                 hintText.innerText = "Chạm vào phong bì để mở thư";
             }
         }
 
-        // Chỉ tạo đèn và sao khi tải trang, KHÔNG tự mở thư
-        window.onload = () => {
+        window.addEventListener('DOMContentLoaded', () => {
             createLights();
             createStars();
-        };
+            startMusic();
+        });
+
+        window.addEventListener('load', () => {
+            startMusic();
+        });
+
+        ['click', 'touchstart', 'keydown'].forEach(eventType => {
+            document.addEventListener(eventType, function unlockAudio() {
+                if (!isPlaying && !userMuted) {
+                    startMusic();
+                }
+                if (isPlaying) {
+                    document.removeEventListener(eventType, unlockAudio);
+                }
+            }, { passive: true });
+        });
 
         function createLights() {
             const rope = document.getElementById('lightRope');
